@@ -15,7 +15,7 @@ CIF in EUR    (gedeeld door de koers)
 ```
 
 Standaardwaarden (Cornelis, dec 2026; aan te passen bovenin `pieter.py` of per keer met een optie):
-zeevracht 4600 USD per container, afhandeling + loskosten 3700 EUR per container, 24.000 kg netto per container (aanname).
+zeevracht 4600 USD per container, afhandeling + loskosten 3700 EUR per container, 24.000 kg netto per container.
 Voor de veiligheid rekent Pieter met een koers die 0,010 nadeliger is dan de marktkoers (1,102 wordt 1,092). De marktkoers EUR/USD komt van IEX.nl (https://www.iex.nl/Valuta-Koers/190143785/EUR-USD.aspx).
 
 Voorbeeld:

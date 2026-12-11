@@ -38,7 +38,7 @@ EER = {'NO', 'IS', 'LI'}
 STD_VRACHT = 4600.0       # zeevracht per container, in USD
 STD_AFHANDELING = 3700.0  # afhandeling + loskosten per container, in EUR
 STD_VEILIGHEID = 0.010     # koers EUR/USD 0,010 nadeliger rekenen (1,102 -> 1,092)
-STD_NETTO = 24000.0       # netto kg per container (AANNAME, nog bevestigen)
+STD_NETTO = 24000.0       # netto kg per container (bevestigd door Cornelis)
 
 def norm(s):
     return ''.join(c for c in unicodedata.normalize('NFD', s) if not unicodedata.combining(c)).lower()
