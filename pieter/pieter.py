@@ -4,7 +4,7 @@ Invoerrecht komt uit de TARIC-database van Klaas (taric/taric-vis-bevroren.csv).
 Voorbeelden:
   python3 -I pieter.py 3.20 --basis CFR --valuta USD --koers 1.08 --code 0303631090 --land CN
   python3 -I pieter.py 3200 --per ton --basis FOB --valuta USD --koers 1.08 --zoek "Gadus morhua" \
-        --land NO --containervracht 4500 --netto 24000 --afhandeling-container 1400 --marge 6
+        --land NO --marge 6
   python3 -I pieter.py 2.95 --basis CIF --valuta EUR --recht 7.5 --marge-kg 0.25
 
 Opties (bedragen in de valuta van de prijs, tenzij EUR vermeld):
@@ -16,11 +16,12 @@ Opties (bedragen in de valuta van de prijs, tenzij EUR vermeld):
   --recht 7.5               invoerrecht in % handmatig (overschrijft database)
   --geen-pref               reken met recht derde landen, ook als er een preferentie is
   --vracht 0.20             zeevracht per kg (alleen bij FOB), of
-  --containervracht 4500 --netto 24000   vracht per container en netto kg per container
-  --vracht-eur              vracht is in EUR i.p.v. de valuta van de prijs
+  --containervracht 4600    vracht per container (standaard 4600 USD)
+  --netto 24000             netto kg per container (standaard 24000)
+  --vracht-valuta USD       valuta van de vracht (standaard USD)
   --verzekering 0.3         verzekering in % van CFR (standaard 0; hoort bij de douanewaarde)
   --afhandeling 0.06        EUR/kg: afhandeling + loskosten, of
-  --afhandeling-container 1400   EUR per container (met --netto)
+  --afhandeling-container 3700   EUR per container (standaard 3700)
   --inklaring 0.08          EUR/kg: inklaring, THC, havenkosten, documenten, keuring
   --transport 0.04          EUR/kg: vervoer haven -> koelhuis/klant
   --opslag 0.05             EUR/kg: koelhuis (in/uitslag + opslag)
@@ -31,6 +32,11 @@ Opties (bedragen in de valuta van de prijs, tenzij EUR vermeld):
 import csv, sys, os, argparse, unicodedata
 
 EER = {'NO', 'IS', 'LI'}
+
+# Standaardwaarden van Cornelis (dec 2026); overschrijfbaar met de opties.
+STD_VRACHT = 4600.0       # zeevracht per container, in USD
+STD_AFHANDELING = 3700.0  # afhandeling + loskosten per container, in EUR
+STD_NETTO = 24000.0       # netto kg per container (AANNAME, nog bevestigen)
 
 def norm(s):
     return ''.join(c for c in unicodedata.normalize('NFD', s) if not unicodedata.combining(c)).lower()
@@ -58,10 +64,10 @@ def main():
     a.add_argument('--koers', type=float); a.add_argument('--per', default='kg')
     a.add_argument('--code', nargs='+'); a.add_argument('--zoek'); a.add_argument('--land')
     a.add_argument('--recht', type=float); a.add_argument('--geen-pref', action='store_true')
-    a.add_argument('--vracht', type=float); a.add_argument('--containervracht', type=float)
-    a.add_argument('--netto', type=float); a.add_argument('--verzekering', type=float, default=0.0)
-    a.add_argument('--vracht-eur', action='store_true'); a.add_argument('--afhandeling', type=float, default=0.0)
-    a.add_argument('--afhandeling-container', type=float)
+    a.add_argument('--vracht', type=float); a.add_argument('--containervracht', type=float, default=STD_VRACHT)
+    a.add_argument('--netto', type=float, default=STD_NETTO); a.add_argument('--vracht-valuta', default='USD'); a.add_argument('--verzekering', type=float, default=0.0)
+    a.add_argument('--afhandeling', type=float, default=0.0)
+    a.add_argument('--afhandeling-container', type=float, default=STD_AFHANDELING)
     for k in ['inklaring', 'transport', 'opslag', 'overig']: a.add_argument('--' + k, type=float, default=0.0)
     a.add_argument('--marge', type=float); a.add_argument('--marge-kg', type=float)
     a.add_argument('--csv'); a.add_argument('-h', '--help', action='store_true')
@@ -79,10 +85,11 @@ def main():
     vracht = 0.0
     if basis == 'FOB':
         if o.vracht is not None: vracht = o.vracht
-        elif o.containervracht and o.netto: vracht = o.containervracht / o.netto
-        elif o.containervracht: sys.exit('Geef bij --containervracht ook --netto (kg per container).')
-        else: notes.append('LET OP: FOB-prijs zonder vracht opgegeven; vracht = 0 gerekend.')
-        if o.vracht_eur: vracht *= koers  # omrekenen naar valuta van de prijs
+        else: vracht = o.containervracht / o.netto
+        vv = o.vracht_valuta.upper()
+        if vv != val:  # vracht omrekenen naar valuta van de prijs (alleen USD/EUR)
+            if not o.koers: sys.exit(f'Vracht is in {vv}: geef --koers (USD per 1 EUR).')
+            vracht = vracht * o.koers if vv == 'EUR' else vracht / o.koers
     cfr = prijs + vracht
     verz = 0.0 if basis == 'CIF' else cfr * o.verzekering / 100
     cif = cfr + verz
@@ -128,9 +135,7 @@ def main():
         recht = 0.0; bron = 'GEEN code of recht opgegeven: 0% gerekend'
     invoerrecht = cif_eur * recht / 100
 
-    if o.afhandeling_container:
-        if not o.netto: sys.exit('Geef bij --afhandeling-container ook --netto (kg per container).')
-        o.afhandeling += o.afhandeling_container / o.netto
+    if o.afhandeling_container: o.afhandeling += o.afhandeling_container / o.netto
     kosten = o.afhandeling + o.inklaring + o.transport + o.opslag + o.overig
     kostprijs = cif_eur + invoerrecht + kosten
     if o.marge_kg is not None: marge = o.marge_kg; mtxt = f'{o.marge_kg:.3f} EUR/kg'
@@ -141,7 +146,8 @@ def main():
     e = lambda x: x / koers  # valuta -> EUR
     print('PIETER, prijsberekening (EUR per kg, excl. btw)')
     if regel: print(f"Product: {regel['opgemaakt']}  {regel['soort_product']}, {regel['omschrijving']}")
-    print(f"Prijs: {o.prijs:g} {val}/{o.per} {basis}" + (f'  (koers {koers:g} {val}/EUR)' if val != 'EUR' else ''))
+    print(f"Prijs: {o.prijs:g} {val}/{o.per} {basis}" + (f'  (koers {o.koers:g} USD/EUR)' if o.koers else ''))
+    if basis == 'FOB' and o.vracht is None: print(f'Vracht: {o.containervracht:g} {o.vracht_valuta.upper()}/container, afhandeling+lossen: {o.afhandeling_container:g} EUR/container, {o.netto:g} kg netto')
     print('-' * 52)
     lines = [(f'{basis if basis!="CIF" else "CIF"}-prijs', e(prijs))]
     if basis == 'FOB': lines.append(('+ zeevracht', e(vracht)))
@@ -150,7 +156,7 @@ def main():
     lines.append((f'+ invoerrecht {recht:g}%', invoerrecht))
     for k in ['afhandeling', 'inklaring', 'transport', 'opslag', 'overig']:
         v = getattr(o, k)
-        if v: lines.append((f'+ {k}' + (' (laden/lossen)' if k == 'afhandeling' else ''), v))
+        if v: lines.append((f'+ {k}' + (' + loskosten' if k == 'afhandeling' else ''), v))
     lines.append(('= KOSTPRIJS (franco koelhuis NL)', kostprijs))
     lines.append((f'+ marge ({mtxt})', marge))
     lines.append(('= VERKOOPPRIJS', verkoop))
@@ -158,7 +164,7 @@ def main():
     print('-' * 52)
     nl = lambda x: f'{x:,.0f}'.replace(',', '.')
     print(f'Per ton: kostprijs {nl(kostprijs*1000)} EUR, verkoop {nl(verkoop*1000)} EUR')
-    if o.netto: print(f'Per container ({nl(o.netto)} kg): kostprijs {nl(kostprijs*o.netto)} EUR, verkoop {nl(verkoop*o.netto)} EUR')
+    print(f'Per container ({nl(o.netto)} kg netto): kostprijs {nl(kostprijs*o.netto)} EUR, verkoop {nl(verkoop*o.netto)} EUR')
     print('Invoerrecht: ' + bron)
     for n in notes: print(n)
     print('Btw niet meegenomen (bij invoer meestal verlegd met art. 23-vergunning).')

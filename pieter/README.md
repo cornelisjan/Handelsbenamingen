@@ -14,11 +14,14 @@ CIF in EUR    (gedeeld door de koers)
               + marge (% of EUR/kg)            = VERKOOPPRIJS
 ```
 
+Standaardwaarden (Cornelis, dec 2026; aan te passen bovenin `pieter.py` of per keer met een optie):
+zeevracht 4600 USD per container, afhandeling + loskosten 3700 EUR per container, 24.000 kg netto per container (aanname).
+De koers EUR/USD komt van IEX.nl (https://www.iex.nl/Valuta-Koers/190143785/EUR-USD.aspx).
+
 Voorbeeld:
 
 ```
-python3 -I pieter/pieter.py 3200 --per ton --basis FOB --valuta USD --koers 1.08 \
-   --code 0304 72 00 --land CN --containervracht 4500 --netto 24000 --afhandeling-container 1400
+python3 -I pieter/pieter.py 3200 --per ton --basis FOB --valuta USD --koers 1.0787 --code 0304 72 00 --land CN
 ```
 
 Alle opties: `python3 -I pieter/pieter.py --help`. Btw is niet meegerekend.
