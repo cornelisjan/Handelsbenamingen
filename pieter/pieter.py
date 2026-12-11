@@ -18,7 +18,7 @@ Opties (bedragen in de valuta van de prijs, tenzij EUR vermeld):
   --geen-pref               reken met recht derde landen, ook als er een preferentie is
   --vracht 0.20             zeevracht per kg (alleen bij FOB), of
   --containervracht 4600    vracht per container (standaard 4600 USD)
-  --netto 24000             netto kg per container (standaard 24000)
+  --netto 24000             netto kg per container (standaard 22500)
   --vracht-valuta USD       valuta van de vracht (standaard USD)
   --verzekering 0.3         verzekering in % van CFR (standaard 0; hoort bij de douanewaarde)
   --afhandeling 0.06        EUR/kg: afhandeling + loskosten, of
@@ -38,7 +38,7 @@ EER = {'NO', 'IS', 'LI'}
 STD_VRACHT = 4600.0       # zeevracht per container, in USD
 STD_AFHANDELING = 3700.0  # afhandeling + loskosten per container, in EUR
 STD_VEILIGHEID = 0.010     # koers EUR/USD 0,010 nadeliger rekenen (1,102 -> 1,092)
-STD_NETTO = 24000.0       # netto kg per container (bevestigd door Cornelis)
+STD_NETTO = 22500.0       # netto kg per container (bevestigd door Cornelis)
 
 def norm(s):
     return ''.join(c for c in unicodedata.normalize('NFD', s) if not unicodedata.combining(c)).lower()
