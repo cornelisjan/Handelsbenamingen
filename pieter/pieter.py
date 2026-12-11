@@ -10,6 +10,7 @@ Voorbeelden:
 Opties (bedragen in de valuta van de prijs, tenzij EUR vermeld):
   --basis FOB|CFR|CIF       leveringsconditie van de opgegeven prijs (standaard CFR)
   --valuta USD|EUR|...      valuta van de prijs (standaard EUR); --koers = aantal valuta per 1 EUR
+  --veiligheid 0.010        koers zoveel nadeliger rekenen (standaard 0,010; geef de marktkoers op)
   --per kg|ton              prijs per kg of per ton (standaard kg)
   --code 10 cijfers         TARIC-code; of --zoek "<Latijnse naam/woord>" (moet 1 code geven,
                             anders gebruik --code). --land XX = land van oorsprong (ISO-2)
@@ -36,6 +37,7 @@ EER = {'NO', 'IS', 'LI'}
 # Standaardwaarden van Cornelis (dec 2026); overschrijfbaar met de opties.
 STD_VRACHT = 4600.0       # zeevracht per container, in USD
 STD_AFHANDELING = 3700.0  # afhandeling + loskosten per container, in EUR
+STD_VEILIGHEID = 0.010     # koers EUR/USD 0,010 nadeliger rekenen (1,102 -> 1,092)
 STD_NETTO = 24000.0       # netto kg per container (AANNAME, nog bevestigen)
 
 def norm(s):
@@ -61,7 +63,7 @@ def main():
     a = argparse.ArgumentParser(add_help=False)
     a.add_argument('prijs', type=float, nargs='?')
     a.add_argument('--basis', default='CFR'); a.add_argument('--valuta', default='EUR')
-    a.add_argument('--koers', type=float); a.add_argument('--per', default='kg')
+    a.add_argument('--koers', type=float); a.add_argument('--veiligheid', type=float, default=STD_VEILIGHEID); a.add_argument('--per', default='kg')
     a.add_argument('--code', nargs='+'); a.add_argument('--zoek'); a.add_argument('--land')
     a.add_argument('--recht', type=float); a.add_argument('--geen-pref', action='store_true')
     a.add_argument('--vracht', type=float); a.add_argument('--containervracht', type=float, default=STD_VRACHT)
@@ -77,6 +79,8 @@ def main():
     if basis not in ('FOB', 'CFR', 'CNF', 'CIF'): sys.exit('basis moet FOB, CFR of CIF zijn')
     if basis == 'CNF': basis = 'CFR'
     if val != 'EUR' and not o.koers: sys.exit(f'Geef --koers (aantal {val} per 1 EUR).')
+    markt = o.koers
+    if o.koers: o.koers = round(o.koers - o.veiligheid, 4)  # veiligheidsmarge: minder USD per EUR
     koers = 1.0 if val == 'EUR' else o.koers
     prijs = o.prijs / (1000 if o.per.lower().startswith('t') else 1)
     notes = []
@@ -146,7 +150,7 @@ def main():
     e = lambda x: x / koers  # valuta -> EUR
     print('PIETER, prijsberekening (EUR per kg, excl. btw)')
     if regel: print(f"Product: {regel['opgemaakt']}  {regel['soort_product']}, {regel['omschrijving']}")
-    print(f"Prijs: {o.prijs:g} {val}/{o.per} {basis}" + (f'  (koers {o.koers:g} USD/EUR)' if o.koers else ''))
+    print(f"Prijs: {o.prijs:g} {val}/{o.per} {basis}" + (f'  (rekenkoers {o.koers:g} USD/EUR = markt {markt:g} - {o.veiligheid:g})' if o.koers else ''))
     if basis == 'FOB' and o.vracht is None: print(f'Vracht: {o.containervracht:g} {o.vracht_valuta.upper()}/container, afhandeling+lossen: {o.afhandeling_container:g} EUR/container, {o.netto:g} kg netto')
     print('-' * 52)
     lines = [(f'{basis if basis!="CIF" else "CIF"}-prijs', e(prijs))]
