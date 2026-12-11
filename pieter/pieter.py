@@ -1,0 +1,167 @@
+"""Pieter: snelle kostprijs/verkoopprijs bevroren vis vanaf een FOB-, CFR- of CIF-prijs.
+Invoerrecht komt uit de TARIC-database van Klaas (taric/taric-vis-bevroren.csv).
+
+Voorbeelden:
+  python3 -I pieter.py 3.20 --basis CFR --valuta USD --koers 1.08 --code 0303631090 --land CN
+  python3 -I pieter.py 3200 --per ton --basis FOB --valuta USD --koers 1.08 --zoek "Gadus morhua" \
+        --land NO --containervracht 4500 --netto 24000 --afhandeling-container 1400 --marge 6
+  python3 -I pieter.py 2.95 --basis CIF --valuta EUR --recht 7.5 --marge-kg 0.25
+
+Opties (bedragen in de valuta van de prijs, tenzij EUR vermeld):
+  --basis FOB|CFR|CIF       leveringsconditie van de opgegeven prijs (standaard CFR)
+  --valuta USD|EUR|...      valuta van de prijs (standaard EUR); --koers = aantal valuta per 1 EUR
+  --per kg|ton              prijs per kg of per ton (standaard kg)
+  --code 10 cijfers         TARIC-code; of --zoek "<Latijnse naam/woord>" (moet 1 code geven,
+                            anders gebruik --code). --land XX = land van oorsprong (ISO-2)
+  --recht 7.5               invoerrecht in % handmatig (overschrijft database)
+  --geen-pref               reken met recht derde landen, ook als er een preferentie is
+  --vracht 0.20             zeevracht per kg (alleen bij FOB), of
+  --containervracht 4500 --netto 24000   vracht per container en netto kg per container
+  --vracht-eur              vracht is in EUR i.p.v. de valuta van de prijs
+  --verzekering 0.3         verzekering in % van CFR (standaard 0; hoort bij de douanewaarde)
+  --afhandeling 0.06        EUR/kg: afhandeling + loskosten, of
+  --afhandeling-container 1400   EUR per container (met --netto)
+  --inklaring 0.08          EUR/kg: inklaring, THC, havenkosten, documenten, keuring
+  --transport 0.04          EUR/kg: vervoer haven -> koelhuis/klant
+  --opslag 0.05             EUR/kg: koelhuis (in/uitslag + opslag)
+  --overig 0.02             EUR/kg: overige kosten (financiering, bankkosten, ...)
+  --marge 6                 marge in % van de kostprijs, of --marge-kg 0.25 (EUR/kg)
+  --csv pad                 pad naar taric-vis-bevroren.csv (standaard ../taric/ of zelfde map)
+"""
+import csv, sys, os, argparse, unicodedata
+
+EER = {'NO', 'IS', 'LI'}
+
+def norm(s):
+    return ''.join(c for c in unicodedata.normalize('NFD', s) if not unicodedata.combining(c)).lower()
+
+def pct(s):
+    s = (s or '').split('%')[0].strip()
+    try:
+        return float(s)
+    except ValueError:
+        return None
+
+def zoek_csv(pad):
+    if pad: return pad
+    hier = os.path.dirname(os.path.abspath(__file__))
+    for p in [os.path.join(hier, '..', 'taric', 'taric-vis-bevroren.csv'),
+              os.path.join(hier, 'taric-vis-bevroren.csv'),
+              '/mnt/project-files/database/taric/taric-vis-bevroren.csv']:
+        if os.path.exists(p): return p
+    return None
+
+def main():
+    a = argparse.ArgumentParser(add_help=False)
+    a.add_argument('prijs', type=float, nargs='?')
+    a.add_argument('--basis', default='CFR'); a.add_argument('--valuta', default='EUR')
+    a.add_argument('--koers', type=float); a.add_argument('--per', default='kg')
+    a.add_argument('--code', nargs='+'); a.add_argument('--zoek'); a.add_argument('--land')
+    a.add_argument('--recht', type=float); a.add_argument('--geen-pref', action='store_true')
+    a.add_argument('--vracht', type=float); a.add_argument('--containervracht', type=float)
+    a.add_argument('--netto', type=float); a.add_argument('--verzekering', type=float, default=0.0)
+    a.add_argument('--vracht-eur', action='store_true'); a.add_argument('--afhandeling', type=float, default=0.0)
+    a.add_argument('--afhandeling-container', type=float)
+    for k in ['inklaring', 'transport', 'opslag', 'overig']: a.add_argument('--' + k, type=float, default=0.0)
+    a.add_argument('--marge', type=float); a.add_argument('--marge-kg', type=float)
+    a.add_argument('--csv'); a.add_argument('-h', '--help', action='store_true')
+    o = a.parse_args()
+    if o.help or o.prijs is None: print(__doc__); return
+    basis = o.basis.upper(); val = o.valuta.upper(); land = (o.land or '').upper()
+    if basis not in ('FOB', 'CFR', 'CNF', 'CIF'): sys.exit('basis moet FOB, CFR of CIF zijn')
+    if basis == 'CNF': basis = 'CFR'
+    if val != 'EUR' and not o.koers: sys.exit(f'Geef --koers (aantal {val} per 1 EUR).')
+    koers = 1.0 if val == 'EUR' else o.koers
+    prijs = o.prijs / (1000 if o.per.lower().startswith('t') else 1)
+    notes = []
+
+    # vracht
+    vracht = 0.0
+    if basis == 'FOB':
+        if o.vracht is not None: vracht = o.vracht
+        elif o.containervracht and o.netto: vracht = o.containervracht / o.netto
+        elif o.containervracht: sys.exit('Geef bij --containervracht ook --netto (kg per container).')
+        else: notes.append('LET OP: FOB-prijs zonder vracht opgegeven; vracht = 0 gerekend.')
+        if o.vracht_eur: vracht *= koers  # omrekenen naar valuta van de prijs
+    cfr = prijs + vracht
+    verz = 0.0 if basis == 'CIF' else cfr * o.verzekering / 100
+    cif = cfr + verz
+    cif_eur = cif / koers
+
+    # invoerrecht
+    regel = None; recht = o.recht; bron = 'handmatig opgegeven'
+    if recht is None and (o.code or o.zoek):
+        p = zoek_csv(o.csv)
+        if not p: sys.exit('taric-vis-bevroren.csv niet gevonden; geef --csv of --recht.')
+        rows = list(csv.DictReader(open(p, encoding='utf-8')))
+        if o.code:
+            c = ''.join(o.code).replace(' ', '').replace('.', '')
+            hit = [r for r in rows if r['goederencode'].startswith(c)]
+        else:
+            w = norm(o.zoek).split()
+            hit = [r for r in rows if all(x in norm(r['volledige_omschrijving'] + ' ' + r['latijnse_namen']) for x in w)]
+        if len(hit) != 1:
+            print(f'{len(hit)} codes gevonden; kies er een met --code:')
+            for r in hit[:40]: print(f"  {r['opgemaakt']}  {r['soort_product']}: {r['volledige_omschrijving'][-110:]}  | recht {r['recht_derde_landen']}")
+            return
+        regel = hit[0]
+        derde = pct(regel['recht_derde_landen'])
+        pref = None; prefbron = ''
+        if land:
+            col = 'pref_' + land
+            if col in regel and pct(regel[col]) is not None: pref, prefbron = pct(regel[col]), col
+            elif land in EER and pct(regel['EER_NO_IS_LI']) is not None: pref, prefbron = pct(regel['EER_NO_IS_LI']), 'EER'
+            elif land and col not in regel:
+                notes.append(f'Geen preferentiekolom voor {land}: gerekend met recht derde landen. Valt {land} onder GSP+/EBA '
+                             f"({regel['GSP+_en_EBA'] or '-'}) of SAP Balkan ({regel['SAP_westelijke_Balkan_e.a.'] or '-'}), reken dan opnieuw met --recht.")
+        if derde is None:
+            sys.exit(f"Recht derde landen niet als % te lezen ({regel['recht_derde_landen']!r}); geef --recht.")
+        if pref is not None and pref < derde and not o.geen_pref:
+            recht, bron = pref, f'preferentie {land} ({prefbron}), oorsprongsbewijs nodig; recht derde landen {derde:g}%'
+        else:
+            recht, bron = derde, 'recht derde landen' + (f' (geen lagere preferentie voor {land})' if land and not o.geen_pref else '')
+        if regel['contingenten']: notes.append('Contingent mogelijk: ' + regel['contingenten'])
+        if regel['recht_bijzondere_bestemming']: notes.append('Bijzondere bestemming (verwerking): ' + regel['recht_bijzondere_bestemming'])
+        docs = [k for k, v in [('IUU-vangstcertificaat', regel['vangstcertificaat_IUU']), ('CITES', regel['CITES'])] if v == 'ja']
+        if docs: notes.append('Documenten: ' + ', '.join(docs) + ', plus veterinaire grenscontrole (GDB/CHED-P).')
+    if recht is None:
+        recht = 0.0; bron = 'GEEN code of recht opgegeven: 0% gerekend'
+    invoerrecht = cif_eur * recht / 100
+
+    if o.afhandeling_container:
+        if not o.netto: sys.exit('Geef bij --afhandeling-container ook --netto (kg per container).')
+        o.afhandeling += o.afhandeling_container / o.netto
+    kosten = o.afhandeling + o.inklaring + o.transport + o.opslag + o.overig
+    kostprijs = cif_eur + invoerrecht + kosten
+    if o.marge_kg is not None: marge = o.marge_kg; mtxt = f'{o.marge_kg:.3f} EUR/kg'
+    elif o.marge is not None: marge = kostprijs * o.marge / 100; mtxt = f'{o.marge:g}% van kostprijs'
+    else: marge = 0.0; mtxt = 'geen marge opgegeven'
+    verkoop = kostprijs + marge
+
+    e = lambda x: x / koers  # valuta -> EUR
+    print('PIETER, prijsberekening (EUR per kg, excl. btw)')
+    if regel: print(f"Product: {regel['opgemaakt']}  {regel['soort_product']}, {regel['omschrijving']}")
+    print(f"Prijs: {o.prijs:g} {val}/{o.per} {basis}" + (f'  (koers {koers:g} {val}/EUR)' if val != 'EUR' else ''))
+    print('-' * 52)
+    lines = [(f'{basis if basis!="CIF" else "CIF"}-prijs', e(prijs))]
+    if basis == 'FOB': lines.append(('+ zeevracht', e(vracht)))
+    if basis != 'CIF' and verz: lines.append((f'+ verzekering ({o.verzekering:g}% van CFR)', e(verz)))
+    lines.append(('= CIF / douanewaarde', cif_eur))
+    lines.append((f'+ invoerrecht {recht:g}%', invoerrecht))
+    for k in ['afhandeling', 'inklaring', 'transport', 'opslag', 'overig']:
+        v = getattr(o, k)
+        if v: lines.append((f'+ {k}' + (' (laden/lossen)' if k == 'afhandeling' else ''), v))
+    lines.append(('= KOSTPRIJS (franco koelhuis NL)', kostprijs))
+    lines.append((f'+ marge ({mtxt})', marge))
+    lines.append(('= VERKOOPPRIJS', verkoop))
+    for t, v in lines: print(f'{t:<36}{v:>10.3f}')
+    print('-' * 52)
+    nl = lambda x: f'{x:,.0f}'.replace(',', '.')
+    print(f'Per ton: kostprijs {nl(kostprijs*1000)} EUR, verkoop {nl(verkoop*1000)} EUR')
+    if o.netto: print(f'Per container ({nl(o.netto)} kg): kostprijs {nl(kostprijs*o.netto)} EUR, verkoop {nl(verkoop*o.netto)} EUR')
+    print('Invoerrecht: ' + bron)
+    for n in notes: print(n)
+    print('Btw niet meegenomen (bij invoer meestal verlegd met art. 23-vergunning).')
+
+if __name__ == '__main__':
+    main()
