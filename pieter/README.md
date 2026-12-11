@@ -24,4 +24,11 @@ Voorbeeld:
 python3 -I pieter/pieter.py 3200 --per ton --basis FOB --valuta USD --koers 1.0787 --code 0304 72 00 --land CN
 ```
 
+Pieter toont bij elke berekening ook:
+- **Koersrisico**: de kostprijs als de koers 2 of 3 cent slechter uitvalt dan de rekenkoers.
+- **Andere herkomst**: de kostprijs als dezelfde vis uit een land met lager recht komt (met de landen).
+- **Vrachtcheck**: is de standaardvracht ouder dan 30 dagen, dan vraagt Pieter naar de actuele reefervracht China -> Rotterdam/Antwerpen/Hamburg (ongeveer gelijk). Pas daarna `STD_VRACHT` en `STD_VRACHT_DATUM` aan.
+
+Prijshistorie: met `--bewaar --product "..." --latijn "..." --leverancier "..."` komt de berekening in `prijshistorie.csv`; met `--historie zonnevis` zie je eerdere berekeningen. In het project staat de historie in `/mnt/project-files/database/pieter/prijshistorie.csv`.
+
 Alle opties: `python3 -I pieter/pieter.py --help`. Btw is niet meegerekend.

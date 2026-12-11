@@ -29,8 +29,12 @@ Opties (bedragen in de valuta van de prijs, tenzij EUR vermeld):
   --overig 0.02             EUR/kg: overige kosten (financiering, bankkosten, ...)
   --marge 6                 marge in % van de kostprijs, of --marge-kg 0.25 (EUR/kg)
   --csv pad                 pad naar taric-vis-bevroren.csv (standaard ../taric/ of zelfde map)
+  --bewaar                  berekening toevoegen aan prijshistorie.csv (met --product, --latijn,
+                            --leverancier, --notitie)
+  --historie "zonnevis"     eerdere berekeningen tonen (zoekt in alle velden)
+  --historie-csv pad        ander historiebestand
 """
-import csv, sys, os, argparse, unicodedata
+import csv, sys, os, argparse, unicodedata, datetime
 
 EER = {'NO', 'IS', 'LI'}
 
@@ -39,6 +43,28 @@ STD_VRACHT = 4600.0       # zeevracht per container, in USD
 STD_AFHANDELING = 3700.0  # afhandeling + loskosten per container, in EUR
 STD_VEILIGHEID = 0.010     # koers EUR/USD 0,010 nadeliger rekenen (1,102 -> 1,092)
 STD_NETTO = 22500.0       # netto kg per container (bevestigd door Cornelis)
+STD_VRACHT_DATUM = '2026-12-11'  # laatst bevestigde reefervracht China -> RTM/ANR/HAM (ongeveer gelijk)
+VRACHT_MAX_DAGEN = 30     # daarna vraagt Pieter om de actuele vracht
+KOERSRISICO = (0.02, 0.03)  # kostprijs ook tonen bij een koers die zoveel slechter is
+HISTORIE_VELDEN = ['datum', 'product', 'latijn', 'leverancier', 'land', 'code', 'prijs', 'valuta', 'per', 'basis',
+                   'marktkoers', 'rekenkoers', 'vracht_container', 'vracht_datum', 'afhandeling_container', 'netto_kg',
+                   'recht_pct', 'cif_eur_kg', 'kostprijs_eur_kg', 'notitie']
+
+def historie_pad(pad=None):
+    if pad: return pad
+    gedeeld = '/mnt/project-files/database/pieter'
+    if os.path.isdir(gedeeld): return os.path.join(gedeeld, 'prijshistorie.csv')
+    return os.path.join(os.path.dirname(os.path.abspath(__file__)), 'prijshistorie.csv')
+
+def toon_historie(term, pad):
+    if not os.path.exists(pad): print('Nog geen prijshistorie in', pad); return
+    rows = list(csv.DictReader(open(pad, encoding='utf-8')))
+    w = norm(term).split()
+    hit = [r for r in rows if all(x in norm(' '.join(r.values())) for x in w)]
+    print(f'{len(hit)} berekening(en) voor "{term}" ({pad})')
+    for r in hit:
+        print(f"{r['datum']}  {r['product'][:45]:<45} {r['land']:<3} {r['prijs']} {r['valuta']}/{r['per']} {r['basis']}"
+              f"  koers {r['rekenkoers']}  recht {r['recht_pct']}%  -> kostprijs {r['kostprijs_eur_kg']} EUR/kg  {r['leverancier']}")
 
 def norm(s):
     return ''.join(c for c in unicodedata.normalize('NFD', s) if not unicodedata.combining(c)).lower()
@@ -73,7 +99,11 @@ def main():
     for k in ['inklaring', 'transport', 'opslag', 'overig']: a.add_argument('--' + k, type=float, default=0.0)
     a.add_argument('--marge', type=float); a.add_argument('--marge-kg', type=float)
     a.add_argument('--csv'); a.add_argument('-h', '--help', action='store_true')
+    a.add_argument('--bewaar', action='store_true'); a.add_argument('--historie')
+    a.add_argument('--historie-csv'); a.add_argument('--product'); a.add_argument('--latijn')
+    a.add_argument('--leverancier', default=''); a.add_argument('--notitie', default='')
     o = a.parse_args()
+    if o.historie: toon_historie(o.historie, historie_pad(o.historie_csv)); return
     if o.help or o.prijs is None: print(__doc__); return
     basis = o.basis.upper(); val = o.valuta.upper(); land = (o.land or '').upper()
     if basis not in ('FOB', 'CFR', 'CNF', 'CIF'): sys.exit('basis moet FOB, CFR of CIF zijn')
@@ -148,7 +178,7 @@ def main():
     verkoop = kostprijs + marge
 
     e = lambda x: x / koers  # valuta -> EUR
-    print('PIETER, prijsberekening (EUR per kg, excl. btw)')
+    print('PIETER, inkoop-kostprijs (EUR per kg, excl. btw)')
     if regel: print(f"Product: {regel['opgemaakt']}  {regel['soort_product']}, {regel['omschrijving']}")
     print(f"Prijs: {o.prijs:g} {val}/{o.per} {basis}" + (f'  (rekenkoers {o.koers:g} USD/EUR = markt {markt:g} - {o.veiligheid:g})' if o.koers else ''))
     if basis == 'FOB' and o.vracht is None: print(f'Vracht: {o.containervracht:g} {o.vracht_valuta.upper()}/container, afhandeling+lossen: {o.afhandeling_container:g} EUR/container, {o.netto:g} kg netto')
@@ -162,16 +192,61 @@ def main():
         v = getattr(o, k)
         if v: lines.append((f'+ {k}' + (' + loskosten' if k == 'afhandeling' else ''), v))
     lines.append(('= KOSTPRIJS (franco koelhuis NL)', kostprijs))
-    lines.append((f'+ marge ({mtxt})', marge))
-    lines.append(('= VERKOOPPRIJS', verkoop))
+    if o.marge is not None or o.marge_kg is not None:
+        lines.append((f'+ marge ({mtxt})', marge))
+        lines.append(('= VERKOOPPRIJS', verkoop))
     for t, v in lines: print(f'{t:<36}{v:>10.3f}')
     print('-' * 52)
     nl = lambda x: f'{x:,.0f}'.replace(',', '.')
-    print(f'Per ton: kostprijs {nl(kostprijs*1000)} EUR, verkoop {nl(verkoop*1000)} EUR')
-    print(f'Per container ({nl(o.netto)} kg netto): kostprijs {nl(kostprijs*o.netto)} EUR, verkoop {nl(verkoop*o.netto)} EUR')
+    vk = lambda x: f', verkoop {nl(x)} EUR' if marge else ''
+    print(f'Per ton: kostprijs {nl(kostprijs*1000)} EUR' + vk(verkoop*1000))
+    print(f'Per container ({nl(o.netto)} kg netto): kostprijs {nl(kostprijs*o.netto)} EUR' + vk(verkoop*o.netto))
     print('Invoerrecht: ' + bron)
     for n in notes: print(n)
+    if regel:
+        # andere herkomst: wat scheelt het als dezelfde vis uit een land met lager recht komt?
+        alt = {}
+        for k, v in regel.items():
+            r = pct(v)
+            if r is None or r >= recht: continue
+            if k.startswith('pref_'): naam = k[5:]
+            elif k == 'GSP+_en_EBA': naam = 'GSP+/EBA-landen'
+            elif k == 'SAP_westelijke_Balkan_e.a.': naam = 'westelijke Balkan (SAP)'
+            else: continue
+            alt.setdefault(r, []).append(naam)
+        if alt:
+            print('Andere herkomst (oorsprongsbewijs nodig):')
+            for r in sorted(alt):
+                kp = cif_eur * (1 + r / 100) + kosten
+                print(f'  {r:g}% recht: {kp:.3f} EUR/kg (-{kostprijs - kp:.3f}), o.a. {", ".join(sorted(alt[r]))}')
+    if o.koers and val == 'USD':
+        # koersrisico: herbereken met een slechtere koers (alleen het USD-deel verandert)
+        usd_deel = cif  # prijs + vracht + verzekering in USD
+        print('Koersrisico (kostprijs EUR/kg):', '  '.join(
+            f'koers {o.koers - d:.4f}: {usd_deel / (o.koers - d) * (1 + recht / 100) + kosten:.3f} (+{usd_deel / (o.koers - d) * (1 + recht / 100) + kosten - kostprijs:.3f})'
+            for d in KOERSRISICO))
+    if basis == 'FOB' and o.vracht is None:
+        dagen = (datetime.date.today() - datetime.date.fromisoformat(STD_VRACHT_DATUM)).days
+        if o.containervracht == STD_VRACHT and dagen > VRACHT_MAX_DAGEN:
+            print(f'VRAAG CORNELIS: standaardvracht {STD_VRACHT:g} USD is {dagen} dagen oud. Wat is de actuele reefervracht China -> RTM/ANR/HAM?')
     print('Btw niet meegenomen (bij invoer meestal verlegd met art. 23-vergunning).')
+    if o.bewaar:
+        pad = historie_pad(o.historie_csv); nieuw = not os.path.exists(pad)
+        with open(pad, 'a', newline='', encoding='utf-8') as f:
+            wr = csv.DictWriter(f, HISTORIE_VELDEN)
+            if nieuw: wr.writeheader()
+            wr.writerow({'datum': datetime.date.today().isoformat(),
+                         'product': o.product or (regel['omschrijving'] if regel else ''),
+                         'latijn': o.latijn or (regel['latijnse_namen'] if regel else ''),
+                         'leverancier': o.leverancier, 'land': land, 'code': regel['opgemaakt'] if regel else '',
+                         'prijs': o.prijs, 'valuta': val, 'per': o.per, 'basis': basis,
+                         'marktkoers': markt or '', 'rekenkoers': o.koers or '',
+                         'vracht_container': o.containervracht if basis == 'FOB' and o.vracht is None else '',
+                         'vracht_datum': STD_VRACHT_DATUM if basis == 'FOB' and o.containervracht == STD_VRACHT else '',
+                         'afhandeling_container': o.afhandeling_container, 'netto_kg': o.netto,
+                         'recht_pct': f'{recht:g}', 'cif_eur_kg': f'{cif_eur:.3f}', 'kostprijs_eur_kg': f'{kostprijs:.3f}',
+                         'notitie': o.notitie})
+        print('Bewaard in', pad)
 
 if __name__ == '__main__':
     main()
