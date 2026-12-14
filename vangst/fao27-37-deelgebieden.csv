@@ -1,0 +1,60 @@
+fao,niveau,code,naam_en
+27,deelgebied,I,Barents Sea
+27,deelgebied,II,"Norwegian Sea, Spitzbergen, and Bear Island"
+27,sector,II a,Norwegian Sea
+27,sector,II b,Spitzbergen and Bear Island
+27,deelgebied,III,"Skagerrak, Kattegat, Sound, Belt Sea, and Baltic Sea; the Sound and Belt together known also as the Transition Area"
+27,sector,III a,Skagerrak and Kattegat
+27,sector,"III b,c",Sound and Belt Sea or Transition Area
+27,sector,III b (23),Sound
+27,sector,III c (22),Belt Sea
+27,sector,III d (24-32),Baltic Sea
+27,deelgebied,IV,North Sea
+27,sector,IV a,Northern North Sea
+27,sector,IV b,Central North Sea
+27,sector,IV c,Southern North Sea
+27,deelgebied,V,Iceland and Faroes Grounds
+27,sector,V a,Iceland Grounds
+27,sector,V b,Faroes Grounds
+27,deelgebied,VI,"Rockall, Northwest Coast of Scotland and North Ireland, the Northwest Coast of Scotland and North Ireland also known as the West of Scotland"
+27,sector,VI a,Northwest Coast of Scotland and North Ireland or West of Scotland
+27,sector,VI b,Rockall
+27,deelgebied,VII,"Irish Sea, West of Ireland, Porcupine Bank, Eastern and Western English Channel, Bristol Channel, Celtic Sea North and South, and Southwest of Ireland - East and West"
+27,sector,VII a,Irish Sea
+27,sector,VII b,West of Ireland
+27,sector,VII c,Porcupine Bank
+27,sector,VII d,Eastern English Channel
+27,sector,VII e,Western English Channel
+27,sector,VII f,Bristol Channel
+27,sector,VII g,Celtic Sea North
+27,sector,VII h,Celtic Sea South
+27,sector,VII j,South-West of Ireland - East
+27,sector,VII k,South-West of Ireland - West
+27,deelgebied,VIII,Bay of Biscay
+27,sector,VIII a,Bay of Biscay - North
+27,sector,VIII b,Bay of Biscay - Central
+27,sector,VIII c,Bay of Biscay - South
+27,sector,VIII d,Bay of Biscay - Offshore
+27,sector,VIII e,West of Bay of Biscay
+27,deelgebied,IX,Portuguese Waters
+27,sector,IX a,Portuguese Waters - East
+27,sector,IX b,Portuguese Waters - West
+27,deelgebied,X,Azores Grounds
+27,deelgebied,XII,North of Azores
+27,deelgebied,XIV,East Greenland
+27,sector,XIV a,North-East Greenland
+27,sector,XIV b,South-East Greenland
+37,deelgebied,37.1,Western Mediterranean
+37,sector,37.1.1,Balearic
+37,sector,37.1.2,Gulf of Lions
+37,sector,37.1.3,Sardinia
+37,deelgebied,37.2,Central Mediterranean
+37,sector,37.2.1,Adriatic
+37,sector,37.2.2,Ionian
+37,deelgebied,37.3,Eastern Mediterranean
+37,sector,37.3.1,Aegean
+37,sector,37.3.2,Levant
+37,deelgebied,37.4,Black Sea
+37,sector,37.4.1,Marmara Sea
+37,sector,37.4.2,Black Sea
+37,sector,37.4.3,Azov Sea
