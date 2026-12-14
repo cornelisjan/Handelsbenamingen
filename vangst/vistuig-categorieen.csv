@@ -1,0 +1,673 @@
+volgorde,code,taal,categorie,vistuig
+1,SB,bg,Грибове,Крайбрежни грибове
+2,SDN,bg,Грибове,Датски грибове
+3,SSC,bg,Грибове,Шотландски грибове
+4,SPR,bg,Грибове,Грибове между два кораба
+5,TBB,bg,Тралове,Тралове с прът
+6,OTB,bg,Тралове,Дънни тралове
+7,PTB,bg,Тралове,Дънни тралове
+8,OTM,bg,Тралове,Пелагични тралове
+9,PTM,bg,Тралове,Пелагични тралове
+10,OTT,bg,Тралове,Сдвоени тралове
+11,GNS,bg,Хрилни мрежи и други подобни мрежи,Хрилни мрежи (закотвени)
+12,GND,bg,Хрилни мрежи и други подобни мрежи,Хрилни мрежи (свободни)
+13,GNC,bg,Хрилни мрежи и други подобни мрежи,Хрилни мрежи (обкръжаващи)
+14,GTR,bg,Хрилни мрежи и други подобни мрежи,Тройни риболовни мрежи
+15,GTN,bg,Хрилни мрежи и други подобни мрежи,Тройни мрежи и хрилни мрежи комбинирани
+16,PS,bg,Заграждащи мрежи и повдигнати мрежи,Гъргъри с плъзгач
+17,LA,bg,Заграждащи мрежи и повдигнати мрежи,Гъргъри без плъзгач
+18,LNB,bg,Заграждащи мрежи и повдигнати мрежи,"Повдигнати мрежи, манипулирани от кораба"
+19,LNS,bg,Заграждащи мрежи и повдигнати мрежи,"Повдигнати мрежи, манипулирани от брега"
+20,LHP,bg,Въдици и кукички,Чепарета и ръчни въдици с пръчка
+21,LHM,bg,Въдици и кукички,Механични чепарета и въдици
+22,LLS,bg,Въдици и кукички,Парагаци и кърмаци
+23,LLD,bg,Въдици и кукички,Свободни индустриални въдици
+24,LTL,bg,Въдици и кукички,Влачещи се въдици
+25,DRB,bg,Драги,Драги с влекач
+26,DRH,bg,Драги,"Ръчни драги, използвани на борда на кораба"
+27,HMD,bg,Драги,"Механични драги, включени в засмукващите драги"
+28,FPO,bg,Винтери и капанни уреди,Винтери (капанни уреди)
+1,SB,cs,Nevody,Pobřežní zátahové sítě
+2,SDN,cs,Nevody,Dánské nevody
+3,SSC,cs,Nevody,Skotské nevody
+4,SPR,cs,Nevody,Párové nevody
+5,TBB,cs,Vlečné sítě,Vlečné sítě vlečené pomocí výložníku na boku lodi
+6,OTB,cs,Vlečné sítě,Vlečné sítě s rozpěrnými deskami
+7,PTB,cs,Vlečné sítě,Párové vlečné sítě pro lov při dně
+8,OTM,cs,Vlečné sítě,Pelagické vlečné sítě s rozpěrnými deskami
+9,PTM,cs,Vlečné sítě,Pelagická párová vlečná síť
+10,OTT,cs,Vlečné sítě,Zdvojené vlečné sítě s rozpěrnými deskami
+11,GNS,cs,Zatahovací tenatové sítě a podobné sítě,Tenatové sítě ukotvené (souprava)
+12,GND,cs,Zatahovací tenatové sítě a podobné sítě,Tenatové sítě (unášené)
+13,GNC,cs,Zatahovací tenatové sítě a podobné sítě,Tenatové sítě (kruhové)
+14,GTR,cs,Zatahovací tenatové sítě a podobné sítě,Třístěnné tenatové sítě
+15,GTN,cs,Zatahovací tenatové sítě a podobné sítě,Tenatové sítě kombinované s třístěnnými tenatovými sítěmi
+16,PS,cs,Kruhové zátahové sítě a čeřeny,Košelkové nevody
+17,LA,cs,Kruhové zátahové sítě a čeřeny,Sítě typu Lampara
+18,LNB,cs,Kruhové zátahové sítě a čeřeny,Čeřeny ovládané z plavidla
+19,LNS,cs,Kruhové zátahové sítě a čeřeny,Čeřeny ovládané stabilním zařízením na břehu
+20,LHP,cs,Háčky a šňůry,Ruční šňůry a udice s prutem (ručně ovládané)
+21,LHM,cs,Háčky a šňůry,Ruční šňůry a udice s prutem (mechanizované)
+22,LLS,cs,Háčky a šňůry,Nástražné dlouhé lovné šňůry
+23,LLD,cs,Háčky a šňůry,Dlouhé lovné šňůry (volně unášené)
+24,LTL,cs,Háčky a šňůry,Vlečné šňůry
+25,DRB,cs,Drapáky,Lodní drapáky
+26,DRH,cs,Drapáky,Ruční drapáky používané na palubě plavidla
+27,HMD,cs,Drapáky,Mechanizované drapáky včetně sacích drapáků
+28,FPO,cs,Vězence a lapadla,Vrše (vězence)
+1,SB,da,Vod,Landvod
+2,SDN,da,Vod,Snurrevod
+3,SSC,da,Vod,Skotsk snurrevod(flyshootervod)
+4,SPR,da,Vod,Vod trukket af to fartøjer(flyshootervod)
+5,TBB,da,Trawl,Bomtrawl
+6,OTB,da,Trawl,Skovlbundtrawl
+7,PTB,da,Trawl,Parbundtrawl
+8,OTM,da,Trawl,Skovlflydetrawl
+9,PTM,da,Trawl,Parflydetrawl
+10,OTT,da,Trawl,Dobbeltskovltrawl
+11,GNS,da,Garn og lignende net,Bundsat garn
+12,GND,da,Garn og lignende net,Drivgarn
+13,GNC,da,Garn og lignende net,Omkredsende garn
+14,GTR,da,Garn og lignende net,Toggergarn
+15,GTN,da,Garn og lignende net,Kombineret garn og toggergarn
+16,PS,da,Indespærringsnoter og løftenet,Not
+17,LA,da,Indespærringsnoter og løftenet,Uden snurpewire (lampara)
+18,LNB,da,Indespærringsnoter og løftenet,Synkenot
+19,LNS,da,Indespærringsnoter og løftenet,Faststående løftenet
+20,LHP,da,Kroge og liner,Håndliner og stangliner (håndbetjente)
+21,LHM,da,Kroge og liner,Håndliner og stangliner (mekaniske)
+22,LLS,da,Kroge og liner,Langliner til bundfiskeri
+23,LLD,da,Kroge og liner,Flydeliner
+24,LTL,da,Kroge og liner,Dørgeliner
+25,DRB,da,Skrabere,Skrabere
+26,DRH,da,Skrabere,Håndbetjente skrabere brugt om bord på fartøjer
+27,HMD,da,Skrabere,"Motoriserede skrabere, herunder sugeskrabere"
+28,FPO,da,Tejner (ruser),Tejner og ruser
+1,SB,de,Wadennetze,Strandwaden
+2,SDN,de,Wadennetze,Snurrewaden
+3,SSC,de,Wadennetze,Schottische Wadennetze
+4,SPR,de,Wadennetze,Zwei-Schiff-Wadennetze
+5,TBB,de,Schleppnetze,Baumkurren
+6,OTB,de,Schleppnetze,Grundscherbrettnetze
+7,PTB,de,Schleppnetze,Zweischiffgrundschleppnetze
+8,OTM,de,Schleppnetze,Pelagische Scherbrettnetze
+9,PTM,de,Schleppnetze,Pelagische Zweischiffschleppnetze
+10,OTT,de,Schleppnetze,Grundscherbrett-Hosennetze
+11,GNS,de,Kiemennetze und vergleichbare Netze,Stellnetze-Kiemennetze
+12,GND,de,Kiemennetze und vergleichbare Netze,Treibnetze
+13,GNC,de,Kiemennetze und vergleichbare Netze,Umschließende Kiemennetze
+14,GTR,de,Kiemennetze und vergleichbare Netze,Stellnetze-Verwickelnetze
+15,GTN,de,Kiemennetze und vergleichbare Netze,Kombinierte Kiemen-/Verwickelnetze
+16,PS,de,Umschließungsnetze und Hebenetze,Ringwaden
+17,LA,de,Umschließungsnetze und Hebenetze,Lamparanetze
+18,LNB,de,Umschließungsnetze und Hebenetze,Senktücher
+19,LNS,de,Umschließungsnetze und Hebenetze,Stationäre Hebenetze
+20,LHP,de,Haken und Langleinen,Handleinen und Angelleinen (handbetrieben)
+21,LHM,de,Haken und Langleinen,Handleinen und Angelleinen (mechanisiert)
+22,LLS,de,Haken und Langleinen,Grundlangleinen
+23,LLD,de,Haken und Langleinen,Langleine (treibend)
+24,LTL,de,Haken und Langleinen,Schleppangeln
+25,DRB,de,Dredgen,Bootdredgen
+26,DRH,de,Dredgen,"Handdredgen, an Bord von Schiffen eingesetzt"
+27,HMD,de,Dredgen,Mechanisierte Dredgen einschließlich Saugbagger
+28,FPO,de,Reusen und Fallen,Reusen (Fallen)
+1,SB,el,Γρίποι,Πεζότρατες
+2,SDN,el,Γρίποι,Δανέζικοι γρίποι
+3,SSC,el,Γρίποι,Σκοτσέζικοι γρίποι
+4,SPR,el,Γρίποι,Ζευγαρωτοί γρίποι
+5,TBB,el,Τράτες,Δοκότρατες
+6,OTB,el,Τράτες,Τράτες βυθού με πόρτες
+7,PTB,el,Τράτες,Τράτες βυθού με ζευγαρωτά σκάφη
+8,OTM,el,Τράτες,Μεσοπελαγικές τράτες με πόρτες
+9,PTM,el,Τράτες,Πελαγικές τράτες με ζευγαρωτά σκάφη
+10,OTT,el,Τράτες,Δίδυμες τράτες με πόρτες
+11,GNS,el,Απλάδια δίχτυα και παρεμφερή δίχτυα,Στάσιμα απλάδια δίχτυα (αγκυροβολημένα)
+12,GND,el,Απλάδια δίχτυα και παρεμφερή δίχτυα,Παρασυρόμενα δίχτυα
+13,GNC,el,Απλάδια δίχτυα και παρεμφερή δίχτυα,Κυκλωτικά απλάδια δίχτυα
+14,GTR,el,Απλάδια δίχτυα και παρεμφερή δίχτυα,Μανωμένα δίχτυα
+15,GTN,el,Απλάδια δίχτυα και παρεμφερή δίχτυα,Συνδυασμός μανωμένων και απλαδιών διχτυών
+16,PS,el,Κυκλωτικά δίχτυα και δίχτυα τύπου αθερινολόγου,Γρι γρι
+17,LA,el,Κυκλωτικά δίχτυα και δίχτυα τύπου αθερινολόγου,Χωρίς συστολέα (lamparo)
+18,LNB,el,Κυκλωτικά δίχτυα και δίχτυα τύπου αθερινολόγου,Δίχτυα τύπου αθερινολόγου των οποίων ο χειρισμός γίνεται από σκάφος
+19,LNS,el,Κυκλωτικά δίχτυα και δίχτυα τύπου αθερινολόγου,Δίχτυα τύπου αθερινολόγου στάσιμα των οποίων ο χειρισμός γίνεται από την ακτή
+20,LHP,el,Αγκίστρια και πετονιές,Πετονιές χειρός και πετονιές με καλάμι (των οποίων ο χειρισμός γίνεται με το χέρι)
+21,LHM,el,Αγκίστρια και πετονιές,Πετονιές χειρός και πετονιές με καλάμι (των οποίων ο χειρισμός γίνεται με τη βοήθεια μηχανής)
+22,LLS,el,Αγκίστρια και πετονιές,Στάσιμα παραγάδια
+23,LLD,el,Αγκίστρια και πετονιές,Παρασυρόμενα παραγάδια
+24,LTL,el,Αγκίστρια και πετονιές,Συρτές
+25,DRB,el,Δράγες,Δράγες που σύρονται από σκάφος
+26,DRH,el,Δράγες,Δράγες χειρός των οποίων ο χειρισμός γίνεται από σκάφος
+27,HMD,el,Δράγες,Μηχανικές δράγες συμπεριλαμβανομένων των απορροφητικών δραγών
+28,FPO,el,Κιούρτοι και παγίδες,Κοφινέλα (κιούρτοι)
+1,SB,en,Seines,Beach seines
+2,SDN,en,Seines,Danish seines
+3,SSC,en,Seines,Scottish seines
+4,SPR,en,Seines,Pair seines
+5,TBB,en,Trawls,Beam trawls
+6,OTB,en,Trawls,Bottom otter trawls
+7,PTB,en,Trawls,Bottom pair trawls
+8,OTM,en,Trawls,Midwater otter trawls
+9,PTM,en,Trawls,Pelagic pair trawls
+10,OTT,en,Trawls,Otter twin trawls
+11,GNS,en,Gillnets and similar nets,Set (anchored) gillnets
+12,GND,en,Gillnets and similar nets,Driftnets
+13,GNC,en,Gillnets and similar nets,Encircling gillnets
+14,GTR,en,Gillnets and similar nets,Trammel nets
+15,GTN,en,Gillnets and similar nets,Combined trammel and gillnets
+16,PS,en,Surrounding nets and lift nets,Purse seines
+17,LA,en,Surrounding nets and lift nets,Lampara nets
+18,LNB,en,Surrounding nets and lift nets,Boat operated lift nets
+19,LNS,en,Surrounding nets and lift nets,Shore-operated stationary lift nets
+20,LHP,en,Hooks and lines,Hand lines and pole lines (hand operated)
+21,LHM,en,Hooks and lines,Hand lines and pole lines (mechanised)
+22,LLS,en,Hooks and lines,Set longlines
+23,LLD,en,Hooks and lines,Longlines (drifting)
+24,LTL,en,Hooks and lines,Troll lines
+25,DRB,en,Dredges,Boat dredges
+26,DRH,en,Dredges,Hand dredges used on board a vessel
+27,HMD,en,Dredges,Mechanised dredges including suction dredges
+28,FPO,en,Pots and traps,Pots (traps)
+1,SB,es,Redes de tiro,Chinchorros de playa
+2,SDN,es,Redes de tiro,Redes de tiro danesas
+3,SSC,es,Redes de tiro,Redes de tiro escocesas
+4,SPR,es,Redes de tiro,Redes de tiro de pareja
+5,TBB,es,Redes de arrastre,Redes de arrastre de vara
+6,OTB,es,Redes de arrastre,Redes de arrastre de fondo de puertas
+7,PTB,es,Redes de arrastre,Redes de arrastre de fondo a la pareja
+8,OTM,es,Redes de arrastre,Redes de arrastre pelágico de puertas
+9,PTM,es,Redes de arrastre,Redes de arrastre pelágico a la pareja
+10,OTT,es,Redes de arrastre,Redes de arrastre gemelas con puertas
+11,GNS,es,Redes de enmalle y similares,Redes de enmalle de fondo (ancladas)
+12,GND,es,Redes de enmalle y similares,Redes de enmalle de deriva
+13,GNC,es,Redes de enmalle y similares,Redes de enmalle de cerco
+14,GTR,es,Redes de enmalle y similares,Trasmallos
+15,GTN,es,Redes de enmalle y similares,Redes atrasmalladas y redes de enmalle combinadas
+16,PS,es,Redes de cerco y redes izadas,Redes de cerco con jareta
+17,LA,es,Redes de cerco y redes izadas,Lámparos
+18,LNB,es,Redes de cerco y redes izadas,Redes izadas maniobradas desde embarcación
+19,LNS,es,Redes de cerco y redes izadas,Redes izadas maniobradas desde la costa
+20,LHP,es,Sedales y anzuelos,Líneas de mano y líneas de caña (manuales)
+21,LHM,es,Sedales y anzuelos,Líneas de mano y líneas de caña (mecanizadas)
+22,LLS,es,Sedales y anzuelos,Palangres de fondo
+23,LLD,es,Sedales y anzuelos,Palangres de deriva
+24,LTL,es,Sedales y anzuelos,Curricanes
+25,DRB,es,Rastras,Rastras para embarcación
+26,DRH,es,Rastras,Rastras de mano utilizadas a bordo del buque
+27,HMD,es,Rastras,Rastras mecanizadas incluidas las rastras de succión
+28,FPO,es,Nasas y trampas,Nasas (trampas)
+1,SB,et,Noodad,Kaldanoodad
+2,SDN,et,Noodad,Ankurdatud põhjanoodad
+3,SSC,et,Noodad,Ankurdamata põhjanoodad
+4,SPR,et,Noodad,Kaksiknoodad
+5,TBB,et,Traalpüünised,Piimtraal
+6,OTB,et,Traalpüünised,Traallaudadega põhjatraal
+7,PTB,et,Traalpüünised,Kaksikpõhjatraalid
+8,OTM,et,Traalpüünised,Traallaudadega pelaagilised põhjatraali
+9,PTM,et,Traalpüünised,Pelaagilised kaksiktraalid
+10,OTT,et,Traalpüünised,Muud kaksiktraalid
+11,GNS,et,Nakkevõrgud ja sarnased võrgud,Seisvad (ankurdatud) nakkevõrgud
+12,GND,et,Nakkevõrgud ja sarnased võrgud,Triivvõrk
+13,GNC,et,Nakkevõrgud ja sarnased võrgud,Haard-nakkevõrgud
+14,GTR,et,Nakkevõrgud ja sarnased võrgud,Abarad
+15,GTN,et,Nakkevõrgud ja sarnased võrgud,Kombineeritud abarad ja nakkevõrgud
+16,PS,et,Haardnoodad ja tõstevõrgud,Seinnoodad
+17,LA,et,Haardnoodad ja tõstevõrgud,Avamerenoodad
+18,LNB,et,Haardnoodad ja tõstevõrgud,Paadist kasutatavad tõstevõrgud
+19,LNS,et,Haardnoodad ja tõstevõrgud,Kaldalt kasutatavad statsionaarsed tõstevõrgud
+20,LHP,et,Õnged ja jadad,Ridvata õnged ja ridvaga õnged (käsitsi juhitavad)
+21,LHM,et,Õnged ja jadad,Ridvata õnged ja ridvaga õnged (mehhaniseeritud)
+22,LLS,et,Õnged ja jadad,Põhjaõngejadad
+23,LLD,et,Õnged ja jadad,Triivõngejadad
+24,LTL,et,Õnged ja jadad,Veoõnged
+25,DRB,et,Tragid,Paaditragid
+26,DRH,et,Tragid,Laeva pardal kasutatavad käsitragid
+27,HMD,et,Tragid,"Mehhaniseeritud tragid, sealhulgas imitragid"
+28,FPO,et,Lõkspüünised,Lõkspüünised (mõrrad)
+1,SB,fi,Nuotat,Rannalta vedettävät nuotat
+2,SDN,fi,Nuotat,Ankkuroidut kierrenuotat
+3,SSC,fi,Nuotat,Kierrenuotat
+4,SPR,fi,Nuotat,Troolinuotat
+5,TBB,fi,Troolit,Puomitroolit
+6,OTB,fi,Troolit,Pohjatroolit
+7,PTB,fi,Troolit,Paritroolit
+8,OTM,fi,Troolit,Pelagiset troolit
+9,PTM,fi,Troolit,Pelagiset paritroolit
+10,OTT,fi,Troolit,Kaksoistroolit
+11,GNS,fi,Verkot,Ankkuroidut verkot
+12,GND,fi,Verkot,Ajoverkot
+13,GNC,fi,Verkot,Pesäverkot
+14,GTR,fi,Verkot,Riimuverkot
+15,GTN,fi,Verkot,Yhdistetyt riimuverkot ja verkot
+16,PS,fi,Saartopyydykset ja nostoverkot,Kurenuotat
+17,LA,fi,Saartopyydykset ja nostoverkot,Lamparaverkot
+18,LNB,fi,Saartopyydykset ja nostoverkot,Aluksella koettavat nostoverkot
+19,LNS,fi,Saartopyydykset ja nostoverkot,Rannalta koettavat seisovat nostoverkot
+20,LHP,fi,Koukut ja siimat,Käsisiimat ja vapapyydykset (käsikäyttöiset)
+21,LHM,fi,Koukut ja siimat,Käsisiimat ja vapapyydykset (koneelliset)
+22,LLS,fi,Koukut ja siimat,Ankkuroidut pitkäsiimat
+23,LLD,fi,Koukut ja siimat,Pitkäsiimat (ajelehtiminen)
+24,LTL,fi,Koukut ja siimat,Vedettävät uistinsiimat
+25,DRB,fi,Laahusreet,Veneellä vedettävät laahusreet
+26,DRH,fi,Laahusreet,Aluksella käytettävät käsin vedettävät harat
+27,HMD,fi,Laahusreet,Koneelliset laahusreet imuhara mukaan lukien
+28,FPO,fi,Merrat ja sulkupyydykset,Merrat
+1,SB,fr,Sennes,Sennes de plage
+2,SDN,fr,Sennes,Sennes danoises
+3,SSC,fr,Sennes,Sennes écossaises
+4,SPR,fr,Sennes,Sennes manœuvrées par deux navires
+5,TBB,fr,Chaluts,Chaluts à perche
+6,OTB,fr,Chaluts,Chaluts de fond à panneaux
+7,PTB,fr,Chaluts,Chaluts-bœufs de fond
+8,OTM,fr,Chaluts,Chalut pélagique à panneaux
+9,PTM,fr,Chaluts,Chaluts-bœufs pélagiques
+10,OTT,fr,Chaluts,Chaluts jumeaux à panneaux
+11,GNS,fr,Filets maillants et filets similaires,Filets maillants calés (ancrés)
+12,GND,fr,Filets maillants et filets similaires,Filets maillants dérivants
+13,GNC,fr,Filets maillants et filets similaires,Filets maillants encerclants
+14,GTR,fr,Filets maillants et filets similaires,Trémails
+15,GTN,fr,Filets maillants et filets similaires,Trémails et filets maillants combinés
+16,PS,fr,Filets tournants et filets soulevés,Sennes coulissantes
+17,LA,fr,Filets tournants et filets soulevés,Sans coulisse (lamparo)
+18,LNB,fr,Filets tournants et filets soulevés,Filets soulevés manœuvrés par bateau
+19,LNS,fr,Filets tournants et filets soulevés,Filets soulevés fixes manœuvrés du rivage
+20,LHP,fr,Lignes et hameçons,Lignes à main et lignes avec canne (manœuvrées à la main)
+21,LHM,fr,Lignes et hameçons,Lignes à main et lignes avec canne (mécanisées)
+22,LLS,fr,Lignes et hameçons,Palangres calées
+23,LLD,fr,Lignes et hameçons,Palangres (dérivantes)
+24,LTL,fr,Lignes et hameçons,Lignes de traîne
+25,DRB,fr,Dragues,Dragues remorquées par bateau
+26,DRH,fr,Dragues,Dragues à main utilisées à bord d'un bateau
+27,HMD,fr,Dragues,"Dragues mécanisées, y incluses les dragues suceuses"
+28,FPO,fr,Casiers et pièges,Nasses (casiers)
+1,SB,ga,Saighní,Saighní trá
+2,SDN,ga,Saighní,Saighní Danmhargacha
+3,SSC,ga,Saighní,Saighní Albanacha
+4,SPR,ga,Saighní,Saighní péire
+5,TBB,ga,Tráil,Trál bíoma
+6,OTB,ga,Tráil,Tráil dobharchú íochtair
+7,PTB,ga,Tráil,Tráil phéire íochtair
+8,OTM,ga,Tráil,Tráil dobharchúnna láruisce
+9,PTM,ga,Tráil,Tráil phéire pheiligeacha
+10,OTT,ga,Tráil,Dé-thráil dobharchú
+11,GNS,ga,Eangacha geolbhaigh agus eangacha cosúla,Eangacha geolbhaigh socraithe (ar ancaire)
+12,GND,ga,Eangacha geolbhaigh agus eangacha cosúla,Sruthlíonta
+13,GNC,ga,Eangacha geolbhaigh agus eangacha cosúla,Eangacha geolbhaigh timpeallaithe
+14,GTR,ga,Eangacha geolbhaigh agus eangacha cosúla,Traimlí
+15,GTN,ga,Eangacha geolbhaigh agus eangacha cosúla,Traimlí agus Eangacha geolbhaigh cumasctha
+16,PS,ga,Eangacha timpeallacha agus líonta ardaithe,Saighní Peaslíon
+17,LA,ga,Eangacha timpeallacha agus líonta ardaithe,Eangacha Lampara
+18,LNB,ga,Eangacha timpeallacha agus líonta ardaithe,Líonta ardaithe le bád
+19,LNS,ga,Eangacha timpeallacha agus líonta ardaithe,Líonta ardaithe do-aistrithe ar chladach
+20,LHP,ga,Duáin agus doruithe,Doruithe láimhe agus doruithe cuaille (láimhe)
+21,LHM,ga,Duáin agus doruithe,Doruithe láimhe agus doruithe cuaille (meicniúla)
+22,LLS,ga,Duáin agus doruithe,Doruithe fada socraithe
+23,LLD,ga,Duáin agus doruithe,Doruithe fada (aistreacha)
+24,LTL,ga,Duáin agus doruithe,Doruite trálála
+25,DRB,ga,Dreidirí,Dreidirí báid
+26,DRH,ga,Dreidirí,Dreidirí láimhe arna n-úsáid ar bord arthaigh
+27,HMD,ga,Dreidirí,Dreidirí meicniúla lena n-áirítear dreidirí súite
+28,FPO,ga,Potaí agus gaistí,Pótaí (gaistí)
+1,SB,hr,Mreže potegače,Obalne potegače
+2,SDN,hr,Mreže potegače,Danska potegača
+3,SSC,hr,Mreže potegače,Škotske potegače
+4,SPR,hr,Mreže potegače,Potegače za ribolov u paru (dva plovila)
+5,TBB,hr,Povlačne mreže,Povlačne mreže (koće) s gredom
+6,OTB,hr,Povlačne mreže,Koće sa širilicama (na bok ili krmu nije određeno)
+7,PTB,hr,Povlačne mreže,Povlačne mreže za vuču u paru (dva plovila)
+8,OTM,hr,Povlačne mreže,Koće sa širilicama (na bok ili krmu nije određeno)
+9,PTM,hr,Povlačne mreže,Pelagijske povlačne mreže za vuču u paru (dva plovila)
+10,OTT,hr,Povlačne mreže,Koće sa širilicama za vuču u paru
+11,GNS,hr,Mreže stajaćice i slične mreže,Jednostruke stajaćice (pričvršćene)
+12,GND,hr,Mreže stajaćice i slične mreže,Jednostruke plutajuće stajaćice
+13,GNC,hr,Mreže stajaćice i slične mreže,Okružujuće jednostruke stajaćice
+14,GTR,hr,Mreže stajaćice i slične mreže,Višestruke stajaćice
+15,GTN,hr,Mreže stajaćice i slične mreže,Kombinirane jednostruke-višestruke stajaćice
+16,PS,hr,Okružujuće mreže i podizne mreže,Sa stezačem (plivarica)
+17,LA,hr,Okružujuće mreže i podizne mreže,Bez stezača (lampare)
+18,LNB,hr,Okružujuće mreže i podizne mreže,Podizne mreže kojima se rukuje s broda
+19,LNS,hr,Okružujuće mreže i podizne mreže,Podizne nepokretne mreže kojima se rukuje s obale
+20,LHP,hr,Udice i uzice,Štapovi s udicama (ručno upravljanje)
+21,LHM,hr,Udice i uzice,Štapovi s udicama (mehanički)
+22,LLS,hr,Udice i uzice,Stajaći parangali
+23,LLD,hr,Udice i uzice,Plutajući parangali
+24,LTL,hr,Udice i uzice,Povlačni povraz - panule
+25,DRB,hr,Dredže,Dredže za uporabu s plovila
+26,DRH,hr,Dredže,Ručne dredže koje se koriste s palube plovila
+27,HMD,hr,Dredže,Mehaničke dredže uključujući usisne dredže
+28,FPO,hr,Klopke,Pokrivene vrše
+1,SB,hu,Kerítőhálók,Parti kerítíőhálók
+2,SDN,hu,Kerítőhálók,Dán kerítőhálók
+3,SSC,hu,Kerítőhálók,Skót kerítőhálók
+4,SPR,hu,Kerítőhálók,Páros kerítőhálók
+5,TBB,hu,Vonóhálók,Merevítőrudas vonóhálók
+6,OTB,hu,Vonóhálók,Feszítőlapos vonóhálók
+7,PTB,hu,Vonóhálók,Páros fenékvonóhálók
+8,OTM,hu,Vonóhálók,Vízközi feszítőlapos vonóhálók
+9,PTM,hu,Vonóhálók,Nyílt tengeri páros vonóhálók
+10,OTT,hu,Vonóhálók,Feszítőlapos ikervonóhálók
+11,GNS,hu,Kopoltyúhálók és hasonló hálók,Rögzített (horgonyzott) kopoltyúhálók
+12,GND,hu,Kopoltyúhálók és hasonló hálók,Eresztőhálók
+13,GNC,hu,Kopoltyúhálók és hasonló hálók,Kerítő kopoltyúhálók
+14,GTR,hu,Kopoltyúhálók és hasonló hálók,Tükörhálók
+15,GTN,hu,Kopoltyúhálók és hasonló hálók,Kombinált tükör- és kopoltyúhálók
+16,PS,hu,Kerítőhálók és emelőhálók,Erszényes kerítőhálók
+17,LA,hu,Kerítőhálók és emelőhálók,Lamparahálók
+18,LNB,hu,Kerítőhálók és emelőhálók,Csónakról kezelt emelőhálók
+19,LNS,hu,Kerítőhálók és emelőhálók,"Partról működtetett, rögzített emelőhálók"
+20,LHP,hu,Horgok és horogsorok,Kézi horogsorok és horgászbotos horogsorok (kézi
+21,LHM,hu,Horgok és horogsorok,Kézi horogsorok és horgászbotos horogsorok (gépi)
+22,LLS,hu,Horgok és horogsorok,Rögzített horogsorok
+23,LLD,hu,Horgok és horogsorok,(Sodortatott) horogsorok
+24,LTL,hu,Horgok és horogsorok,Pergetett horogsorok
+25,DRB,hu,Kotróhálók,Csónakról kezelt kotróhálók
+26,DRH,hu,Kotróhálók,Hajón használt kézi kotróhálók
+27,HMD,hu,Kotróhálók,"Gépesített kotróhálók, a szivattyús kotróhálókat is beleértve"
+28,FPO,hu,Rákcsapdák és csapdák,Rákfogó kosarak (csapdák)
+1,SB,it,Sciabiche,Sciabica da spiaggia
+2,SDN,it,Sciabiche,Sciabica danese
+3,SSC,it,Sciabiche,Sciabica scozzese
+4,SPR,it,Sciabiche,Sciabica a coppia
+5,TBB,it,Reti da traino,Sfogliare
+6,OTB,it,Reti da traino,Reti a strascico a tavoloni
+7,PTB,it,Reti da traino,Reti a strascico in coppia
+8,OTM,it,Reti da traino,Reti da traino pelagica a divergenti
+9,PTM,it,Reti da traino,Reti da traino pelagiche a coppia
+10,OTT,it,Reti da traino,Reti da traino gemelle a divergenti
+11,GNS,it,Reti da imbrocco e reti analoghe,Reti da posta (ancorate)
+12,GND,it,Reti da imbrocco e reti analoghe,Reti da posta derivanti
+13,GNC,it,Reti da imbrocco e reti analoghe,Reti da posta circuitanti
+14,GTR,it,Reti da imbrocco e reti analoghe,Tremagli
+15,GTN,it,Reti da imbrocco e reti analoghe,Reti combinate (da imbrocco-tremagli)
+16,PS,it,Reti da circuizione e reti da raccolta,Ciancioli
+17,LA,it,Reti da circuizione e reti da raccolta,Lampare
+18,LNB,it,Reti da circuizione e reti da raccolta,Reti da raccolta manovrate da natanti
+19,LNS,it,Reti da circuizione e reti da raccolta,Reti da raccolta fisse manovrate da terra
+20,LHP,it,Ami e palangari,Lenze a mano
+21,LHM,it,Ami e palangari,Lenze a mano e lenze a canna (meccanizzate)
+22,LLS,it,Ami e palangari,Palangari fissi
+23,LLD,it,Ami e palangari,Palangari derivanti
+24,LTL,it,Ami e palangari,Lenze al traino
+25,DRB,it,Draghe,Draghe tirate da natanti
+26,DRH,it,Draghe,Draghe a mano usate a bordo di un natante
+27,HMD,it,Draghe,"Draghe automatiche, inclusa la draga aspirante"
+28,FPO,it,Nasse e trappole,Nasse (trappole)
+1,SB,lt,Velkamieji tinklai,Užmetamieji tinklai
+2,SDN,lt,Velkamieji tinklai,Jūriniai užmetamieji (daniški) tinklai
+3,SSC,lt,Velkamieji tinklai,Škotiški velkamieji tinklai
+4,SPR,lt,Velkamieji tinklai,Poriniai velkamieji tinklai
+5,TBB,lt,Tralai,Sijiniai tralai
+6,OTB,lt,Tralai,Dugniniai tralai su kėtoklėmis
+7,PTB,lt,Tralai,Poriniai dugniniai tralai
+8,OTM,lt,Tralai,Įvairiagyliai tralai su kėtoklėmis
+9,PTM,lt,Tralai,Pelaginiai poriniai tralai
+10,OTT,lt,Tralai,Poriniai tralai su kėtoklėmis
+11,GNS,lt,Statomi žiauniniai tinklai ir panašūs tinklai,Statomi žiauniniai tinklai su inkarais (kompl.)
+12,GND,lt,Statomi žiauniniai tinklai ir panašūs tinklai,Statomi žiauniniai tinklai (dreif.)
+13,GNC,lt,Statomi žiauniniai tinklai ir panašūs tinklai,Statomi žiauniniai tinklai (besisuk.)
+14,GTR,lt,Statomi žiauniniai tinklai ir panašūs tinklai,Sieniniai tinklai
+15,GTN,lt,Statomi žiauniniai tinklai ir panašūs tinklai,Jungtiniai sieniniai ir žiauniniai tinklai
+16,PS,lt,Gaubiamieji tinklai ir keliamieji tinklai,Gaubiamieji tinklai
+17,LA,lt,Gaubiamieji tinklai ir keliamieji tinklai,Sutrauktieji tinklai
+18,LNB,lt,Gaubiamieji tinklai ir keliamieji tinklai,Laivo valdomi keliamieji tinklai
+19,LNS,lt,Gaubiamieji tinklai ir keliamieji tinklai,Nuo kranto valdomi stacionarūs keliamieji tinklai
+20,LHP,lt,Kabliukai ir ūdos,Skrituliai ir kartinės ūdos (valdomos rankomis)
+21,LHM,lt,Kabliukai ir ūdos,Skrituliai ir kartinės ūdos (mechanizuotos)
+22,LLS,lt,Kabliukai ir ūdos,Statomosios ūdos
+23,LLD,lt,Kabliukai ir ūdos,Dreifuojančios ūdos
+24,LTL,lt,Kabliukai ir ūdos,Traukiamosios ūdos
+25,DRB,lt,Dragos,Laivų velkamos dragos
+26,DRH,lt,Dragos,"Rankinės dragos, naudojamos laivuose"
+27,HMD,lt,Dragos,"Mechanizuotos dragos, įskaitant siurbiamąsias dragas"
+28,FPO,lt,Dugninės ir tinklinės gaudyklės,Dugninės gaudyklės (tinklinės gaudyklės)
+1,SB,lv,Zvejas vadi,Brideņi
+2,SDN,lv,Zvejas vadi,Dāņu vadi
+3,SSC,lv,Zvejas vadi,Skotu vadi
+4,SPR,lv,Zvejas vadi,Pāru vadi
+5,TBB,lv,Traļi,Rāmja traļi
+6,OTB,lv,Traļi,Grunts traļi ar traļu durvīm
+7,PTB,lv,Traļi,Pāru grunts tralis
+8,OTM,lv,Traļi,Pelaģiskais tralis ar traļu durvīm
+9,PTM,lv,Traļi,Pāru pelaģiskie traļi
+10,OTT,lv,Traļi,Dvīņu traļi ar traļu durvīm
+11,GNS,lv,Žaunu tīkli un līdzīgi tīkli,(Noenkurotie) žaunu tīkli
+12,GND,lv,Žaunu tīkli un līdzīgi tīkli,Dreifējoši tīkli
+13,GNC,lv,Žaunu tīkli un līdzīgi tīkli,Iepinošie žaunu tīkli
+14,GTR,lv,Žaunu tīkli un līdzīgi tīkli,Vairāksienu tīkli
+15,GTN,lv,Žaunu tīkli un līdzīgi tīkli,Kombinēti vairāksienu un žaunu tīkli
+16,PS,lv,Apņemošie vadi un ceļamie tīkli,Riņķvadi
+17,LA,lv,Apņemošie vadi un ceļamie tīkli,Lampara tipa vadi
+18,LNB,lv,Apņemošie vadi un ceļamie tīkli,No kuģa ceļamie tīkli
+19,LNS,lv,Apņemošie vadi un ceļamie tīkli,Stacionāri no krasta ceļamie tīkli
+20,LHP,lv,Āķi un āķu rindas,Makšķeres un ūdas (ar roku darbināmas)
+21,LHM,lv,Āķi un āķu rindas,Makšķeres un ūdas (mehanizētas)
+22,LLS,lv,Āķi un āķu rindas,Peilētas āķu jedas
+23,LLD,lv,Āķi un āķu rindas,Āķu jedas (peldošās)
+24,LTL,lv,Āķi un āķu rindas,Velcējamas āķu rindas
+25,DRB,lv,Dragas,Kuģu dragas
+26,DRH,lv,Dragas,"Rokas dragas, ko izmanto uz kuģa"
+27,HMD,lv,Dragas,"Mehanizētas dragas, tostarp mehāniskās dragas"
+28,FPO,lv,Murdi un krātiņveida lamatas,Murdi (krātiņveida lamatas)
+1,SB,mt,Tartaruni,Tartaruni tal-ixtut
+2,SDN,mt,Tartaruni,Tartaruni Daniżi
+3,SSC,mt,Tartaruni,Tartaruni Skoċċiżi
+4,SPR,mt,Tartaruni,Tartaruni bil-par
+5,TBB,mt,Xbieki tat-tkarkir,Xbieki tat-tkarkir bit-travu (Beam trawls)
+6,OTB,mt,Xbieki tat-tkarkir,Xbieki tal-qiegħ tas-sufrun
+7,PTB,mt,Xbieki tat-tkarkir,Xbieki tal-qiegħ bil-par
+8,OTM,mt,Xbieki tat-tkarkir,Xbieki tas-sufrun għal nofs l-ilma
+9,PTM,mt,Xbieki tat-tkarkir,Xbieki tal-qiegħ pelaġiku
+10,OTT,mt,Xbieki tat-tkarkir,Xbieki tas-sufrun tewmi
+11,GNS,mt,Xbieki tal-garġi u xbieki simili,Xbieki tal-garġi fissi (ankrati)
+12,GND,mt,Xbieki tal-garġi u xbieki simili,Xbieki tal-mitlaq
+13,GNC,mt,Xbieki tal-garġi u xbieki simili,Xbieki tal-mitlaq li jdawru
+14,GTR,mt,Xbieki tal-garġi u xbieki simili,Pariti
+15,GTN,mt,Xbieki tal-garġi u xbieki simili,Partiti u xbieki tal-mitlaq ikkombinati
+16,PS,mt,Xbieki tat-tidwir u xbieki tal-irfigħ,Tartarun idur
+17,LA,mt,Xbieki tat-tidwir u xbieki tal-irfigħ,Xbieki tal-lampara
+18,LNB,mt,Xbieki tat-tidwir u xbieki tal-irfigħ,Xbieki tal-irfigħ operati minn dgħajjes
+19,LNS,mt,Xbieki tat-tidwir u xbieki tal-irfigħ,Xbieki tal-irfigħ stazzjonarji operati mix-xatt
+20,LHP,mt,Snanar u lenzi,Xolfa tal-idejn u xolfa tal-qasba (operata bl-idejn)
+21,LHM,mt,Snanar u lenzi,Xolfa tal-idejn u xolfa tal-qasba (mekkanizzati)
+22,LLS,mt,Snanar u lenzi,Lenzi twal fissi
+23,LLD,mt,Snanar u lenzi,Lenzi twal (mitluqa mal-kurrent)
+24,LTL,mt,Snanar u lenzi,Lenzi għas-sajd bir-rixa
+25,DRB,mt,Dragi,Dragi bid-dgħajsa
+26,DRH,mt,Dragi,Dragi tal-idejn li jintużaw fuq bastiment
+27,HMD,mt,Dragi,Dragi mekkanizzati inklużi dragi bl-aspirazzjoni
+28,FPO,mt,Kontenituri (pots) u nases,Kontenituri (nases)
+1,SB,nl,Zegens,Strandzegens
+2,SDN,nl,Zegens,Deense zegens
+3,SSC,nl,Zegens,Schotse zegens
+4,SPR,nl,Zegens,Spanzegens
+5,TBB,nl,Trawlnetten,Boomkorren
+6,OTB,nl,Trawlnetten,Bodemottertrawls
+7,PTB,nl,Trawlnetten,Spantrawls
+8,OTM,nl,Trawlnetten,Zwevende ottertrawls
+9,PTM,nl,Trawlnetten,Pelagische spantrawls
+10,OTT,nl,Trawlnetten,Dubbelebordentrawls
+11,GNS,nl,Kieuwnetten en soortgelijke netten,Geankerde kieuwnetten
+12,GND,nl,Kieuwnetten en soortgelijke netten,Drijfnetten
+13,GNC,nl,Kieuwnetten en soortgelijke netten,Omringende kieuwnetten
+14,GTR,nl,Kieuwnetten en soortgelijke netten,Schakels
+15,GTN,nl,Kieuwnetten en soortgelijke netten,Gecombineerde kieuwnetten en schakels
+16,PS,nl,Ringnetten en kruisnetten,Ringzegen
+17,LA,nl,Ringnetten en kruisnetten,Lampara's
+18,LNB,nl,Ringnetten en kruisnetten,Vanaf een schip bediende kruisnetten
+19,LNS,nl,Ringnetten en kruisnetten,Vanaf de oever bediende kruisnetten
+20,LHP,nl,Haken en lijnen,Handlijnen en hengelsnoeren (met de hand bediend)
+21,LHM,nl,Haken en lijnen,Handlijnen en hengelsnoeren (machinaal)
+22,LLS,nl,Haken en lijnen,Grondbeugen
+23,LLD,nl,Haken en lijnen,Drijvende beugen
+24,LTL,nl,Haken en lijnen,Sleeplijnen
+25,DRB,nl,Sleeplijnen,Vanaf een schip bediende korren
+26,DRH,nl,Sleeplijnen,Vanaf een vaartuig bediende handkorren
+27,HMD,nl,Sleeplijnen,Gemechaniseerde dreggen (waaronder zuigers)
+28,FPO,nl,Korven en vallen,Korven (vallen)
+1,SB,pl,Niewody,Niewody dobrzeżne
+2,SDN,pl,Niewody,Niewody duńskie
+3,SSC,pl,Niewody,Niewody szkockie
+4,SPR,pl,Niewody,Niewody obsługiwane z dwóch statków
+5,TBB,pl,Włoki,Włoki rozprzowe
+6,OTB,pl,Włoki,Włoki denne rozpornicowe
+7,PTB,pl,Włoki,Tuki denne
+8,OTM,pl,Włoki,Włoki pelagiczne
+9,PTM,pl,Włoki,Tuki pelagiczne
+10,OTT,pl,Włoki,Zestawy dwuwłokowe
+11,GNS,pl,Sieci skrzelowe i podobne,Sieci stawne (kotwiczone)
+12,GND,pl,Sieci skrzelowe i podobne,Sieci dryfujące
+13,GNC,pl,Sieci skrzelowe i podobne,Sieci stawne okrążające
+14,GTR,pl,Sieci skrzelowe i podobne,Sieci trójścienne
+15,GTN,pl,Sieci skrzelowe i podobne,Łączone sieci trójścienne i skrzelowe
+16,PS,pl,Sieci okrążające i podrywki,Okrężnice
+17,LA,pl,Sieci okrążające i podrywki,Lampary
+18,LNB,pl,Sieci okrążające i podrywki,Podrywki obsługiwane ze statku
+19,LNS,pl,Sieci okrążające i podrywki,Podrywki obsługiwane z lądu
+20,LHP,pl,Haki i liny,Wędy ręczne z wędziskiem lub bez (obsługiwane ręcznie)
+21,LHM,pl,Haki i liny,Wędy ręczne z wędziskiem lub bez (mechaniczne)
+22,LLS,pl,Haki i liny,Sznury haczykowe
+23,LLD,pl,Haki i liny,Takle dryfujące
+24,LTL,pl,Haki i liny,Haki ciągnione (trolling)
+25,DRB,pl,Dragi,Dragi ciągnione przez statek
+26,DRH,pl,Dragi,Ręczne dragi statkowe
+27,HMD,pl,Dragi,"Dragi mechaniczne, w tym dragi ssące"
+28,FPO,pl,Pułapki,Narzędzia pułapkowe
+1,SB,pt,Redes envolventes-arrastantes,Xávegas
+2,SDN,pt,Redes envolventes-arrastantes,Redes de cerco dinamarquesas
+3,SSC,pt,Redes envolventes-arrastantes,Redes envolventes-arrastantes escocesas
+4,SPR,pt,Redes envolventes-arrastantes,Redes envolventes-arrastantes de parelha
+5,TBB,pt,Redes de arrastar,Rede de arrasto de vara
+6,OTB,pt,Redes de arrastar,Rede de arrasto pelo fundo
+7,PTB,pt,Redes de arrastar,Redes de arrasto pelo fundo de parelha
+8,OTM,pt,Redes de arrastar,Redes de arrasto pelágico com portas
+9,PTM,pt,Redes de arrastar,Redes de arrasto pelo fundo de parelha
+10,OTT,pt,Redes de arrastar,Redes de arrasto geminadas com portas
+11,GNS,pt,Redes de emalhar e redes semelhantes,Redes de emalhar de fundo (fundeadas)
+12,GND,pt,Redes de emalhar e redes semelhantes,Rede de emalhar derivante
+13,GNC,pt,Redes de emalhar e redes semelhantes,Rede de emalhar envolvente
+14,GTR,pt,Redes de emalhar e redes semelhantes,Tresmalhos
+15,GTN,pt,Redes de emalhar e redes semelhantes,Redes mistas de emalhar-tresmalho
+16,PS,pt,Redes de cercar e redes de sacada,Rede de cerco com retenida
+17,LA,pt,Redes de cercar e redes de sacada,Lâmparas
+18,LNB,pt,Redes de cercar e redes de sacada,Redes de sacada manobradas de embarcações
+19,LNS,pt,Redes de cercar e redes de sacada,Redes de sacada manobradas de terra
+20,LHP,pt,Anzóis e aparelhos de anzol,Linhas de mão e linhas de vara (operadas manualmente)
+21,LHM,pt,Anzóis e aparelhos de anzol,Linhas de mão e linhas de vara (mecanizadas)
+22,LLS,pt,Anzóis e aparelhos de anzol,Palangre de fundo
+23,LLD,pt,Anzóis e aparelhos de anzol,Palangre (derivante)
+24,LTL,pt,Anzóis e aparelhos de anzol,Corrico
+25,DRB,pt,Dragas,Dragas rebocadas por embarcação
+26,DRH,pt,Dragas,Dragas de mão utilizadas a bordo do navio
+27,HMD,pt,Dragas,Dragas mecanizadas incluindo draga-aspiradora
+28,FPO,pt,Nassas e armadilhas,Nassas (armadilhas)
+1,SB,ro,Năvoade,Năvoade de plajă
+2,SDN,ro,Năvoade,Năvoade cu ancoră
+3,SSC,ro,Năvoade,Năvoade scoțiene
+4,SPR,ro,Năvoade,Năvoade cu tractare dublă
+5,TBB,ro,Traule,Traul lateral
+6,OTB,ro,Traule,Traul de fund cu panouri
+7,PTB,ro,Traule,Traule de fund cu tractare dublă
+8,OTM,ro,Traule,Traule pelagice cu panouri
+9,PTM,ro,Traule,Traule pelagice cu tractare dublă
+10,OTT,ro,Traule,Traule îngemănate cu panouri
+11,GNS,ro,Setci și plase similare,Setci ancorate (fixate)
+12,GND,ro,Setci și plase similare,Setci (în derivă)
+13,GNC,ro,Setci și plase similare,Setci de încercuire
+14,GTR,ro,Setci și plase similare,Setci cu sirec
+15,GTN,ro,Setci și plase similare,Setci simple și setci cu sirec combinate
+16,PS,ro,Setci înconjurătoare și năvoade elevatoare,Plase-pungă
+17,LA,ro,Setci înconjurătoare și năvoade elevatoare,Năvoade lampara
+18,LNB,ro,Setci înconjurătoare și năvoade elevatoare,Năvoade elevatoare manevrate de navă
+19,LNS,ro,Setci înconjurătoare și năvoade elevatoare,Năvoade elevatoare staționare acționate de pe țărm
+20,LHP,ro,Cârlige și undițe,Undițe și lansete (manevrate manual)
+21,LHM,ro,Cârlige și undițe,Undițe și lansete (mecanizate)
+22,LLS,ro,Cârlige și undițe,Paragate de fund
+23,LLD,ro,Cârlige și undițe,Paragate flotante
+24,LTL,ro,Cârlige și undițe,Undițe tractate
+25,DRB,ro,Drage,Drage remorcate de navă
+26,DRH,ro,Drage,Drage manuale utilizate la bordul unei nave
+27,HMD,ro,Drage,Drage mecanizate care includ drage de aspirație
+28,FPO,ro,Vârșe și capcane,Vârșe (capcane)
+1,SB,sk,Záťahové siete,Pobrežné záťahové siete
+2,SDN,sk,Záťahové siete,Dánske záťahové siete
+3,SSC,sk,Záťahové siete,Škótske záťahové siete
+4,SPR,sk,Záťahové siete,Párové záťahové siete
+5,TBB,sk,Vlečné siete,Vlečné siete s rozperným rahnom
+6,OTB,sk,Vlečné siete,Vlečné siete s vodiacimi štítmi na lov pri dne
+7,PTB,sk,Vlečné siete,Párové vlečné siete na lov pri dne
+8,OTM,sk,Vlečné siete,Pelagické vlečné siete s vodiacimi štítmi
+9,PTM,sk,Vlečné siete,Pelagické párové vlečné siete
+10,OTT,sk,Vlečné siete,Dvojité vlečné siete s vodiacimi štítmi
+11,GNS,sk,Žiabrovky a podobné siete,Nastavovacie (ukotvené) žiabrovky
+12,GND,sk,Žiabrovky a podobné siete,Unášané siete
+13,GNC,sk,Žiabrovky a podobné siete,Obchvatné žiabrovky
+14,GTR,sk,Žiabrovky a podobné siete,Viacstenné žiabrovky
+15,GTN,sk,Žiabrovky a podobné siete,Kombinované viacstenné a obyčajné žiabrovky
+16,PS,sk,Obchvatné siete a čerene,Vakové siete
+17,LA,sk,Obchvatné siete a čerene,Lampary
+18,LNB,sk,Obchvatné siete a čerene,Čerene ovládané z lode
+19,LNS,sk,Obchvatné siete a čerene,Pobrežné stacionárne čerene
+20,LHP,sk,Háčiky a lovné šnúry,Ručné lovné šnúry a udice (ovládané ručne)
+21,LHM,sk,Háčiky a lovné šnúry,Ručné lovné šnúry a udice (mechanizované)
+22,LLS,sk,Háčiky a lovné šnúry,Osadené lovné šnúry
+23,LLD,sk,Háčiky a lovné šnúry,Lovné šnúry (unášané)
+24,LTL,sk,Háčiky a lovné šnúry,Vlečné lovné šnúry
+25,DRB,sk,Dredže,Lodné dredže
+26,DRH,sk,Dredže,Ručné dredže používané na palube plavidla
+27,HMD,sk,Dredže,Mechanizované dredže vrátane nasávacích dredžov
+28,FPO,sk,Koše a pasce,Koše (pasce)
+1,SB,sl,Potegalke,Obalne potegalke
+2,SDN,sl,Potegalke,Danske potegalke
+3,SSC,sl,Potegalke,Škotske potegalke
+4,SPR,sl,Potegalke,"Potegalke, upravljane z dveh plovil"
+5,TBB,sl,Vlečne mreže,Vlečna mreža z gredjo
+6,OTB,sl,Vlečne mreže,Pridnena vlečna mreža s širilkami
+7,PTB,sl,Vlečne mreže,Pridnene vlečne mreže za vleko v paru
+8,OTM,sl,Vlečne mreže,Pelagične vlečne mreže s širilkami
+9,PTM,sl,Vlečne mreže,Pelagične vlečne mreže za vleko v paru
+10,OTT,sl,Vlečne mreže,Dvojna vlečna mreža s širilkami
+11,GNS,sl,Zabodne in podobne mreže,Stoječe (zasidrane) zabodne mreže
+12,GND,sl,Zabodne in podobne mreže,Viseča mreža
+13,GNC,sl,Zabodne in podobne mreže,Obkroževalne zabodne mreže
+14,GTR,sl,Zabodne in podobne mreže,Trislojne mreže
+15,GTN,sl,Zabodne in podobne mreže,Kombinirane trislojne in zabodne mreže
+16,PS,sl,Obkroževalne mreže in dvižne mreže,Zaporne plavarice
+17,LA,sl,Obkroževalne mreže in dvižne mreže,Lampare
+18,LNB,sl,Obkroževalne mreže in dvižne mreže,"Dvižne mreže, upravljane s plovila"
+19,LNS,sl,Obkroževalne mreže in dvižne mreže,Nameščene obalne dvižne mreže
+20,LHP,sl,Trnki in vrvice,Ročne ribiške vrvice in ribiške palice (ročno upravljane
+21,LHM,sl,Trnki in vrvice,Ročne ribiške vrvice in ribiške palice (mehanizirane)
+22,LLS,sl,Trnki in vrvice,Stoječi parangali
+23,LLD,sl,Trnki in vrvice,Parangali (viseči)
+24,LTL,sl,Trnki in vrvice,Panule
+25,DRB,sl,Strgače,Strgače za uporabo s plovila
+26,DRH,sl,Strgače,"Ročne strgače, uporabljene na krovu plovila"
+27,HMD,sl,Strgače,"Mehanizirane strgače, vključno s sesalno strgačo"
+28,FPO,sl,Vrše in pasti,Vrše (pasti)
+1,SB,sv,Notar,Landvadar
+2,SDN,sv,Notar,"Snurrevadar, (förankrat fartyg)"
+3,SSC,sv,Notar,"Skotska snurrevadar, (dragande fartyg)"
+4,SPR,sv,Notar,Parnotar (två fartyg)
+5,TBB,sv,Trålar,Bomtrålar
+6,OTB,sv,Trålar,Bottentrålar med trålbord
+7,PTB,sv,Trålar,Bottenpartrålar
+8,OTM,sv,Trålar,Pelagisk trål (flyttrål med trålbord (enbåtsflyttrål))
+9,PTM,sv,Trålar,Pelagiska trålar (parflyttrålar)
+10,OTT,sv,Trålar,Dubbeltrålar med trålbord
+11,GNS,sv,Nät/garn,Förankrade (bottensatta) garn
+12,GND,sv,Nät/garn,Drivgarn
+13,GNC,sv,Nät/garn,Insnärjningsgarn / instängningsgarn
+14,GTR,sv,Nät/garn,Grimgarn
+15,GTN,sv,Nät/garn,Kombinerade grimgarn och garn
+16,PS,sv,Ringnotar och sänkhåvar,Snörpvadar / Ringnotar
+17,LA,sv,Ringnotar och sänkhåvar,Vad / Lamparanät
+18,LNB,sv,Ringnotar och sänkhåvar,Sänkhåvar som används från båtar
+19,LNS,sv,Ringnotar och sänkhåvar,Fasta sänkhåvar som används från stranden
+20,LHP,sv,Krokar och linor,Manuellt lin- och spöfiske
+21,LHM,sv,Krokar och linor,Mekaniserat lin- och spöfiske
+22,LLS,sv,Krokar och linor,Förankrade backor / långrevar
+23,LLD,sv,Krokar och linor,Drivande backor / långrevar
+24,LTL,sv,Krokar och linor,Dörjlinor
+25,DRB,sv,Skrapor,Skrapor som används från fartyg
+26,DRH,sv,Skrapor,Handskrapor
+27,HMD,sv,Skrapor,"Mekaniska skrapor, även sugskrapor"
+28,FPO,sv,Tinor och fällor,Tinor (fällor)
